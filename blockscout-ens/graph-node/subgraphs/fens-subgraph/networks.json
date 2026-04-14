@@ -1,0 +1,23 @@
+{
+  "fenine": {
+    "ENSRegistry": {
+      "address": "0x548c67cbd80e8018b9792caea0314569505f06b9",
+      "startBlock": 1
+    },
+    "Resolver": {
+      "startBlock": 1
+    },
+    "BaseRegistrar_fen": {
+      "address": "0x253c820093b8548725daa855c1e769f6bbc94655",
+      "startBlock": 1
+    },
+    "RegistrarController_fen": {
+      "address": "0x055188c570f01a2d162c343844143ccff6a1062a",
+      "startBlock": 1
+    },
+    "NameWrapper_fen": {
+      "address": "0x6f40c7ff975bb133bb82dc92660333d60f297ed8",
+      "startBlock": 1
+    }
+  }
+}

@@ -167,6 +167,16 @@ pub async fn run(settings: Settings) -> Result<(), anyhow::Error> {
         .await
         .context("failed to initialize subgraph-reader")?;
     let subgraph_reader = Arc::new(subgraph_reader);
+
+    if !settings.subgraphs_reader.refresh_cache_disabled {
+        tracing::info!("refreshing subgraph cache on startup");
+        subgraph_reader
+            .as_ref()
+            .refresh_cache()
+            .await
+            .context("failed to refresh subgraph cache on startup")?;
+    }
+
     let domains_extractor = Arc::new(DomainsExtractorService::new(subgraph_reader.clone()));
     let multichain_domains = Arc::new(MultichainDomainsService::new(subgraph_reader.clone()));
 

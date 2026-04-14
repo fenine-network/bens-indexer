@@ -1,0 +1,23 @@
+{
+  "name": "fens-subgraph",
+  "version": "1.0.0",
+  "description": "Fenine Name Service subgraph — ENS-compatible indexer for .fen domains",
+  "license": "MIT",
+  "scripts": {
+    "codegen": "node node_modules/.bin/graph codegen --output-dir src/types/",
+    "build": "node node_modules/.bin/graph build",
+    "create-local": "node node_modules/.bin/graph create fenine/fens-subgraph --node http://127.0.0.1:8020",
+    "deploy-local": "node node_modules/.bin/graph deploy fenine/fens-subgraph --ipfs http://localhost:5001 --node http://127.0.0.1:8020/ --version-label 1.0.0",
+    "remove-local": "node node_modules/.bin/graph remove fenine/fens-subgraph --node http://127.0.0.1:8020",
+    "setup": "bun run codegen && bun run create-local && bun run deploy-local",
+    "docker:create-local": "node node_modules/.bin/graph create fenine/fens-subgraph --node http://bens-graph-node:8020",
+    "docker:deploy-local": "node node_modules/.bin/graph deploy fenine/fens-subgraph --ipfs http://bens-ipfs:5001 --node http://bens-graph-node:8020/ --version-label 1.0.0",
+    "docker:setup": "bun run codegen && bun run docker:create-local && bun run docker:deploy-local"
+  },
+  "devDependencies": {
+    "@graphprotocol/graph-cli": "^0.51.2",
+    "@graphprotocol/graph-ts": "^0.31.0",
+    "assemblyscript": "^0.19.0",
+    "typescript": "^4.9.4"
+  }
+}
